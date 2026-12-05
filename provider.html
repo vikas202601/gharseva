@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c5c">
+<title>GharSeva Karigar</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6f4;--card:#ffffff;--ink:#14232a;--mute:#5d6f76;--line:#dbe4e1;
+  --brand:#0f4c5c;--brand-ink:#ffffff;--gold:#f2b705;--gold-ink:#3a2c00;
+  --ok:#1b7f4b;--okbg:#dff3e8;--no:#b3261e;--nobg:#fbe3e1;--wait:#8a5b00;--waitbg:#fff1cc;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1519;--card:#152329;--ink:#e8f0f2;--mute:#9bb0b8;--line:#25383f;
+  --brand:#1d7a91;--okbg:#12362365;--nobg:#4a1c1a66;--waitbg:#4a380a66;--ok:#5fd592;--no:#ff8d85;--wait:#ffd166}}
+:root[data-theme="dark"]{--bg:#0c1519;--card:#152329;--ink:#e8f0f2;--mute:#9bb0b8;--line:#25383f;--brand:#1d7a91;--okbg:#12362365;--nobg:#4a1c1a66;--waitbg:#4a380a66;--ok:#5fd592;--no:#ff8d85;--wait:#ffd166}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+h1,h2,h3,.brand{font-family:"Baloo 2",system-ui,sans-serif;margin:0;line-height:1.15}
+header{background:var(--brand);color:var(--brand-ink);padding:18px 16px 16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.brand{font-size:26px;font-weight:800;letter-spacing:.2px}
+header p{margin:2px 0 0;opacity:.85;font-size:14px}
+main{padding:14px;max-width:640px;margin:0 auto}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:15px}
+.chip.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 20px "Baloo 2",system-ui;flex:none}
+.grow{flex:1;min-width:0}
+.name{font-weight:700;font-size:17px}
+.sub{color:var(--mute);font-size:14px}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{flex:1;min-width:84px;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:11px 10px;font:600 15px inherit;font-family:inherit;cursor:pointer;background:var(--line);color:var(--ink)}
+.btn.main{background:var(--brand);color:var(--brand-ink)}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.no{background:var(--no);color:#fff}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.b-wait{background:var(--waitbg);color:var(--wait)}.b-ok{background:var(--okbg);color:var(--ok)}.b-no{background:var(--nobg);color:var(--no)}
+.avail{font-size:13px;color:var(--ok);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+.tab{flex:1;border:0;background:none;color:var(--mute);padding:10px 4px 9px;font:600 12.5px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab span{font-size:21px}.tab.on{color:var(--brand)}
+@media (prefers-color-scheme:dark){.tab.on{color:var(--gold)}}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:76px;resize:vertical}
+.sheet-bg{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:flex-end}
+.sheet-bg.show{display:flex}
+.sheet{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.empty{text-align:center;color:var(--mute);padding:34px 10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30;font-size:14px;display:none}
+.stats{display:flex;gap:8px;margin-bottom:12px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{font:800 22px "Baloo 2",system-ui;display:block}.stat small{color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">GharSeva Karigar</div>
+  <p id="hsub">Aapki kaam ki requests yahan</p>
+</header>
+<main id="app"></main>
+<nav>
+  <button class="tab on" data-t="home"><span>📥</span>Requests</button>
+  <button class="tab" data-t="mine"><span>👤</span>Profile</button>
+</nav>
+<div class="sheet-bg" id="bg"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,doc,getDocs,setDoc,updateDoc,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const cfg={
+  apiKey:"AIzaSyB-LktUG36EQAq4gCKC49fYAt4RrmWe54g",
+  authDomain:"gharseva-90902.firebaseapp.com",
+  projectId:"gharseva-90902",
+  storageBucket:"gharseva-90902.firebasestorage.app",
+  messagingSenderId:"721187941388",
+  appId:"1:721187941388:web:ee8d90224b7789bf435229"
+};
+const db=getFirestore(initializeApp(cfg));
+const CATS=["Plumber","Electrician","Carpenter","AC Repair","Painter"];
+
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},2600)}
+function badge(s){return s==="accepted"?'<span class="badge b-ok">✔ Accept kiya</span>':s==="rejected"?'<span class="badge b-no">✖ Reject kiya</span>':'<span class="badge b-wait">⏳ Naya</span>'}
+function fmt(d,t){try{var x=new Date(d+"T00:00");return x.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+", "+t}catch(e){return d+" "+t}}
+
+var me=null,B=[],tab="home",flt="pending",regPhone="",err="",u1=null,u2=null,seen=null;
+
+function start(id){
+  if(u1)u1();if(u2)u2();seen=null;ls("gk_id",id);
+  u1=onSnapshot(doc(db,"providers",id),function(s){me=s.exists()?Object.assign({id:s.id},s.data()):null;if(!me){logout();return}render()},function(e){err=e.code||"error";render()});
+  u2=onSnapshot(query(collection(db,"bookings"),where("pid","==",id)),function(s){
+    B=s.docs.map(function(d){return Object.assign({id:d.id},d.data())}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+    var n=B.filter(function(b){return b.status==="pending"}).length;
+    if(seen!==null&&n>seen){toast("🔔 Nayi booking request aayi!");try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+    seen=n;render();
+  },function(e){err=e.code||"error";render()});
+}
+function logout(){if(u1)u1();if(u2)u2();u1=u2=null;me=null;B=[];ls("gk_id",null);tab="home";regPhone="";render()}
+
+function render(){
+  var nav=document.querySelector("nav");
+  if(!me){nav.style.display="none";$("#app").innerHTML=vLogin();return}
+  nav.style.display="flex";
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.t===tab)});
+  $("#app").innerHTML=tab==="home"?vReq():vProfile();
+}
+
+function vLogin(){
+  if(err)return '<div class="card"><div class="name">Database se connect nahi ho paya</div><div class="sub" style="margin-top:6px">Internet check karke refresh karo. (Code: '+esc(err)+')</div></div>';
+  if(regPhone){
+    var cs=CATS.map(function(c){return '<option>'+c+'</option>'}).join("");
+    return '<div class="card"><h3>Naya karigar register karo</h3><div class="sub">Mobile: '+esc(regPhone)+'</div>'+
+    '<label for="rn">Aapka naam</label><input id="rn" autocomplete="off">'+
+    '<label for="rc">Aap kya kaam karte ho?</label><select id="rc">'+cs+'</select>'+
+    '<label for="ra">Area</label><input id="ra" autocomplete="off" placeholder="Jaise: Sector 4">'+
+    '<div class="btns"><button class="btn" data-back="1">Peeche</button><button class="btn gold" data-reg="1">Register karo</button></div></div>';
+  }
+  return '<div class="card"><h3>Karigar login</h3><div class="sub">Apna 10 digit mobile number daalo. Naya number hoga to register ka form khulega.</div>'+
+  '<label for="lp">Mobile number</label><input id="lp" type="tel" inputmode="numeric" maxlength="10" placeholder="98765XXXXX">'+
+  '<div class="btns"><button class="btn gold" data-login="1">Aage badho</button></div></div>';
+}
+
+function vReq(){
+  var n=function(s){return B.filter(function(b){return b.status===s}).length};
+  var chips=[["pending","Naye ("+n("pending")+")"],["accepted","Accept"],["rejected","Reject"],["all","Sab"]].map(function(c){return '<button class="chip'+(flt===c[0]?' on':'')+'" data-flt="'+c[0]+'">'+c[1]+'</button>'}).join("");
+  var list=B.filter(function(b){return flt==="all"||b.status===flt});
+  var items=list.map(function(b){
+    return '<div class="card"><div class="row"><div class="grow"><div class="name">'+esc(b.cname)+'</div><div class="sub">'+esc(fmt(b.date,b.time))+'</div></div>'+badge(b.status)+'</div>'+
+    '<div style="margin-top:8px">'+esc(b.issue)+'</div><div class="sub" style="margin-top:4px">📍 '+esc(b.addr)+'</div>'+
+    '<div class="btns">'+(b.status==="pending"?'<button class="btn ok" data-acc="'+esc(b.id)+'">Accept</button><button class="btn no" data-rej="'+esc(b.id)+'">Reject</button>':'')+
+    (b.status==="accepted"?'<a class="btn main" href="tel:+91'+esc(b.cphone)+'">Customer ko call karo</a>':'')+'</div></div>';
+  }).join("");
+  return '<div class="stats"><div class="stat"><b>'+n("pending")+'</b><small>Naye</small></div><div class="stat"><b>'+n("accepted")+'</b><small>Accept</small></div><div class="stat"><b>'+n("rejected")+'</b><small>Reject</small></div></div>'+
+  '<div class="chips">'+chips+'</div>'+(items||'<div class="empty">Is list mein abhi koi request nahi hai.</div>');
+}
+
+function vProfile(){
+  return '<div class="card"><div class="row"><div class="av">'+esc((me.name||"?")[0])+'</div><div class="grow"><div class="name">'+esc(me.name)+'</div><div class="sub">'+esc(me.cat)+' · '+esc(me.area)+'</div></div></div>'+
+  '<div class="sub" style="margin-top:8px">📞 '+esc(me.phone)+'</div></div>'+
+  '<div class="card"><div class="name">Aapki availability</div><div class="sub">Busy hone par customer aapko book nahi kar paayega.</div>'+
+  '<div class="btns"><button class="btn '+(me.on?'ok':'no')+'" data-avail="1">'+(me.on?'✔ Available hu (tap karo = Busy)':'✖ Busy hu (tap karo = Available)')+'</button></div></div>'+
+  '<div class="btns"><button class="btn" data-logout="1">Logout</button></div>';
+}
+
+document.addEventListener("click",async function(e){
+  var t=e.target.closest("button");if(!t)return;var d=t.dataset;
+  if(d.t){tab=d.t;render();return}
+  if(d.flt){flt=d.flt;render();return}
+  if(d.back){regPhone="";render();return}
+  if(d.logout){logout();return}
+  try{
+    if(d.login){
+      var p=$("#lp").value.trim();
+      if(!/^[0-9]{10}$/.test(p)){toast("10 digit ka sahi mobile number daalo");return}
+      t.disabled=true;
+      var s=await getDocs(query(collection(db,"providers"),where("phone","==",p)));
+      if(s.empty){regPhone=p;render()}else{tab="home";start(s.docs[0].id)}
+      return}
+    if(d.reg){
+      var n=$("#rn").value.trim();
+      if(!n){toast("Naam daalo");return}
+      t.disabled=true;
+      await setDoc(doc(db,"providers",regPhone),{name:n,cat:$("#rc").value,phone:regPhone,area:$("#ra").value.trim()||"-",on:true});
+      var id=regPhone;regPhone="";tab="home";start(id);return}
+    if(d.acc){await updateDoc(doc(db,"bookings",d.acc),{status:"accepted"});toast("Booking accept ho gayi");return}
+    if(d.rej){await updateDoc(doc(db,"bookings",d.rej),{status:"rejected"});toast("Booking reject ho gayi");return}
+    if(d.avail){await updateDoc(doc(db,"providers",me.id),{on:!me.on});return}
+  }catch(x){toast("Kuch gadbad hui, dobara try karo");t.disabled=false}
+});
+
+var saved=ls("gk_id");
+if(saved)start(saved);else render();
+
+</script>
+</body>
+</html>
